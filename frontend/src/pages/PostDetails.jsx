@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useCallback , useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import API from "../services/api";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 import {
   FaArrowLeft,
   FaEdit,
@@ -21,15 +21,15 @@ export default function PostDetails() {
   const [comments, setComments] = useState([]);
   const [commentText, setCommentText] = useState("");
 
-  const fetchPost = async () => {
-    const { data } = await API.get(`/posts/${id}`);
-    setPost(data);
-  };
+ const fetchPost = useCallback(async () => {
+  const { data } = await API.get(`/posts/${id}`);
+  setPost(data);
+}, [id]);
 
-  const fetchComments = async () => {
-    const { data } = await API.get(`/comments/${id}`);
-    setComments(data);
-  };
+const fetchComments = useCallback(async () => {
+  const { data } = await API.get(`/comments/${id}`);
+  setComments(data);
+}, [id]);
 useEffect(() => {
   const updateViewAndFetchData = async () => {
     const viewed = sessionStorage.getItem(`viewed-${id}`);
@@ -44,7 +44,7 @@ useEffect(() => {
   };
 
   updateViewAndFetchData();
-}, [id]);
+}, [id, fetchPost, fetchComments]);
   const loggedInUserId = user?._id || user?.id;
 
   const isAuthor = loggedInUserId && post?.author?._id === loggedInUserId;

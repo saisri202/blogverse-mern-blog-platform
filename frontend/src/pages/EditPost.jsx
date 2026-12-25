@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import API from "../services/api";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 import { FaEdit, FaSave, FaArrowLeft } from "react-icons/fa";
 
 export default function EditPost() {
@@ -32,7 +32,7 @@ export default function EditPost() {
         setSummary(data.summary || "");
         setContent(data.content || "");
         setTags(data.tags?.join(", ") || "");
-      } catch (error) {
+      } catch {
         alert("Failed to load story");
       } finally {
         setLoading(false);

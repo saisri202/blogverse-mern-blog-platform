@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { FaExclamationTriangle, FaHome } from "react-icons/fa";
+import { FaExclamationTriangle } from "react-icons/fa";
 
 export default function NotFound() {
   return (
